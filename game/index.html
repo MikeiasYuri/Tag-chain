@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#122145" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Tag Chain" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tag Chain: доганялки вулицями Києва та Львова" />
+    <meta property="og:description" content="Тікай або доганяй. Без реєстрації." />
+    <meta property="og:image" content="https://trionis-dev.github.io/Tag-chain/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title></title>
+    <script>
+      // The game's code did not arrive: say so and offer another try instead of an empty page.
+      addEventListener('error', function (e) {
+        if (!e.target || e.target.tagName !== 'SCRIPT') return
+        document.querySelector('main').innerHTML = '<article class="loading boot"><h1>TAG <em>CHAIN</em></h1><p>Не вдалося завантажити гру\nCould not load the game</p><div class="buttons"><button onclick="location.reload()">↻</button></div></article>'
+      }, true)
+    </script>
+  </head>
+  <body>
+    <main><article class="loading boot"><h1>TAG <em>CHAIN</em></h1></article></main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

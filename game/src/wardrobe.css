@@ -1,0 +1,19 @@
+/* The wardrobe: goals as pieces of clothing, two in a row on a phone. It scrolls inside; the way out stays in sight. */
+.wardrobe.wardrobe{display:block;align-content:start;justify-items:stretch;overflow-y:auto;pointer-events:auto;touch-action:pan-y;padding-bottom:0;text-align:center;background:#101f42}
+.wardrobe h2{font-size:min(9vw,44px);margin-top:8px}
+.wardrobe.wardrobe p{margin:4px 0 0;color:#d0ddff;text-shadow:none}
+.wardrobe h3{margin:16px auto 8px;max-width:720px;text-align:left;font:700 15px Arial,sans-serif;color:#ffdc2f}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px;max-width:720px;margin:auto}
+.wardrobe .pieces button{display:grid;grid-template-columns:36px 1fr;column-gap:8px;align-items:center;min-height:64px;padding:8px;text-align:left;font:400 12px Arial,sans-serif;letter-spacing:0;text-transform:none;color:#d0ddff;background:#1b2f60;border:2px solid transparent;border-radius:12px;box-shadow:none}
+.wardrobe .pieces button[aria-pressed=true]{border-color:#ffdc2f}
+.pieces b{font-size:14px;line-height:1.15;color:#fff}
+.pieces b::first-letter{text-transform:uppercase}
+.pieces span{grid-column:2}
+.pieces span:empty{display:none}
+.pieces i{grid-row:span 2;width:34px;height:34px;margin:0;background:var(--c);filter:drop-shadow(0 0 1px #fff8);clip-path:polygon(30% 4%,42% 12%,58% 12%,70% 4%,100% 26%,86% 48%,76% 40%,76% 98%,24% 98%,24% 40%,14% 48%,0 26%)}
+.pieces i.cap{clip-path:polygon(4% 62%,10% 36%,30% 20%,52% 18%,70% 32%,76% 54%,100% 64%,96% 74%,60% 72%,4% 72%)}
+.pieces button:disabled{cursor:default}
+.pieces button:disabled i{opacity:.35}
+.pieces button:disabled b{color:#aebce0}
+.wardrobe .main{position:sticky;bottom:0;max-width:none;padding:14px 0 max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#101f42 30%)}
+.wardrobe .main button{flex:0 1 420px;margin:auto}

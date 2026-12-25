@@ -1,0 +1,15 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-preview/
+coverage/
+.vite/
+vitest.json
+
+# Local files
+*.log
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/

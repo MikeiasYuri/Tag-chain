@@ -1,0 +1,24 @@
+/* Challenge duels: the invitation, the HUD line (ahead, behind, metres left) and the outcome. */
+.verdict{display:inline-block;margin:12px 0 4px;padding:8px 16px;border-radius:10px;background:#ff4553;color:#fff;font:italic 900 clamp(16px,4.8vw,24px) Arial,sans-serif}
+.verdict.win{background:#22c55e;color:#101f42}
+.verdict.draw{background:#fff;color:#101f42}
+.invite.invite{align-content:center;background:linear-gradient(168deg,#2362ed 31%,#ffdc2f 31.2% 32.4%,#101f42 32.6%)}
+.invite p{text-wrap:balance}
+/* The fourth HUD line: what hangs under the panel moves down with it. */
+aside.duel~#sign{top:max(15%,calc(env(safe-area-inset-top) + var(--d,0px) + 138px))}
+aside.duel~output{top:max(21%,calc(env(safe-area-inset-top) + var(--d,0px) + 180px))}
+aside.duel~#near{top:max(27%,calc(env(safe-area-inset-top) + var(--d,0px) + 222px))}
+.invite .goal{margin:26px 0 0;font-size:clamp(18px,5.4vw,28px)}
+.invite .goal .metres{display:block;color:#ffdc2f;margin:4px 0 0}
+aside #duel{font-size:13px;color:#fff;text-transform:none}
+#duel b{min-width:66px;text-align:left}
+#duel i{flex:1;width:auto;height:6px;margin:0;border-radius:3px;background:linear-gradient(90deg,#57c7ff calc(var(--p,0)*100%),#ffffff2e 0)}
+#duel.ahead b{color:#7dff8e}
+#duel.behind b{color:#ff9c8a}
+#duel.beaten b:empty,#duel.late b:empty{display:none}
+#duel.beaten{color:#7dff8e;animation:won .5s ease-out}
+#duel.beaten i{background:#7dff8e}
+#duel.late{color:#ff9c8a}
+#duel.late i{background:#ff4553}
+@keyframes won{from{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){#duel.beaten{animation:none}}

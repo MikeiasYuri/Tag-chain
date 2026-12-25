@@ -1,0 +1,44 @@
+{
+  "name": "tag-chain",
+  "private": true,
+  "version": "1.0.0",
+  "description": "3D chase game in the browser on the streets of Kyiv and Lviv, built with TypeScript and three.js",
+  "license": "GPL-3.0-only",
+  "homepage": "https://trionis-dev.github.io/Tag-chain/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trionis-dev/Tag-chain.git",
+    "directory": "game"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "budget": "node tools/budget.mjs",
+    "balance": "node tools/balance.mjs",
+    "assets": "node tools/make-assets.mjs",
+    "shots": "node tools/shots.mjs",
+    "check:images": "node tools/check-images.mjs",
+    "check:invariants": "node tools/check-invariants.mjs",
+    "check:privacy": "node tools/check-privacy.mjs",
+    "check:webgl": "node tools/check-webgl.mjs",
+    "check:report": "node tools/check-report.mjs",
+    "check:budget": "node tools/check-budget.mjs",
+    "verify": "npm run build && npm test && npm run check:invariants && npm run check:privacy && npm run check:images && npm run check:budget -- --static-only"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "fast-check": "^5.0.1",
+    "meshoptimizer": "^0.25.0",
+    "sharp": "^0.34.4",
+    "typescript": "5.9.3",
+    "vite": "7.2.2",
+    "vitest": "4.0.8",
+    "webgl-lint": "^1.11.4",
+    "webgl-memory": "^1.1.3"
+  }
+}

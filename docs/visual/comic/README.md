@@ -1,0 +1,29 @@
+# Comic visual style
+
+An optional second look over the same scenes, models, layout and rules. Classic stays the default.
+
+- Choose it in the menu (Graphics, Style) or with `?style=comic` / `?style=classic`. The address wins for that page load
+  only; the menu choice is kept in `localStorage` (`tag-chain.style`).
+- Code: `game/src/visual/comic.ts` (shading, palette), `ink.ts` (outlines), `streaks.ts` (speed lines), `style.ts` (the
+  setting). The first three are a chunk of their own that classic never downloads.
+
+## How it works
+
+| Part | Way | Rejected |
+|---|---|---|
+| Cel shading | Three's shader chunks are changed while a comic view lives and put back on dispose. Light is cut into steps relative to the surface colour, so the steps hold in sun, shade, night and tunnels. Late models (heroes, traffic, route sheets) and instanced scenery are covered without touching their code. | Swapping each material for a toon material: loses the shader code that the vehicles, crowd, trees and street light depend on. |
+| Outlines | The mesh is drawn once more as a dark hull right after itself, sharing its geometry, instances, skeleton and culling. No new object or texture, one draw call per outlined mesh. The runner's and chaser's hulls on medium and max are simplified to a 2 cm grid to stay inside the triangle budgets. | Edge detection on the whole screen: needs a second pass over the full frame, too dear on phones. |
+| Palette | A last grade in the same chunks: brighter and more saturated outdoors, a skyline printed in blues, cyan and magenta zones 30 m long underground. | New textures: medium already holds 30 of 32. |
+| Speed lines | One instanced draw in screen space, redrawn 12 times a second. Sprint and lunge in full, a lane change and a tight chase in part. Hidden at rest; faint and still under reduced motion. | More trail particles: they cover the road ahead. |
+
+## Tiers
+
+| | lite | medium | max |
+|---|---|---|---|
+| Outlines | officers, passers-by, vehicles, bundles; runner and chaser by a line in the shader (their hulls would break the 15,000 triangle budget) | all of these as hulls | same, plus lamps, trees and street furniture |
+| Speed line wedges | 28 | 44 | 64 |
+
+## Captures
+
+`node tools/shots.mjs ../docs/visual/comic lite,medium,max style` captures every view in both styles at the same place
+and tick (add `classic` or `comic` as a fourth argument for one of them). Kept here: `<tier>-<view>-<style>.jpg`.

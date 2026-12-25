@@ -1,0 +1,51 @@
+// The wardrobe: every goal and the piece of clothing it opens. A lazy chunk, opened from the menu.
+import './wardrobe.css'
+import { content, defaults } from './content'
+import { goals, reached } from './goals'
+import { goalStrings, task } from './goal-strings'
+import { strings, type Lang } from './strings'
+import type { Role, Slot } from './types'
+import { wear, worn } from './wear'
+
+const main = document.querySelector('main')!
+const hex = (n: number) => '#' + n.toString(16).padStart(6, '0')
+/** Show the wardrobe over the menu. `done(changed)` closes it; `changed` says that somebody wears something else now. */
+export function wardrobe(lang: Lang, done: (changed: boolean) => void) {
+  const s = strings[lang],
+    w = goalStrings[lang],
+    open = reached(localStorage),
+    before = JSON.stringify([worn(localStorage, 'runner'), worn(localStorage, 'chaser')])
+  const root = document.createElement('article')
+  root.className = 'wardrobe'
+  const piece = (role: Role, slot: Slot, id: string, on: boolean, colour: number, name: string, note: string, locked = false) =>
+    `<button type="button" data-role="${role}" data-slot="${slot}" data-id="${id}" aria-pressed="${on}"${locked ? ' disabled' : ''}><i class="${slot}" style="--c:${hex(colour)}"></i><b>${name}</b><span>${on ? w.worn : note}</span></button>`
+  const draw = () => {
+    const rows = (['runner', 'chaser'] as const).map((role) => {
+      const mine = worn(localStorage, role),
+        def = content.characters.get(role)
+      const usual = (['outfit', 'cap'] as const)
+        .filter((slot) => goals.some((g) => g.role === role && g.slot === slot))
+        .map((slot) => piece(role, slot, defaults[slot], mine[slot] === defaults[slot], slot === 'cap' ? def.hat : def.jacket, w.usual, ''))
+      const prizes = goals
+        .filter((g) => g.role === role)
+        .map((g) => piece(role, g.slot, g.prize, mine[g.slot] === g.prize, content.cosmetics.get(g.prize).tint!, w.pieces[g.prize], task(lang, g), !open.has(g.id)))
+      return `<h3>${role === 'runner' ? s.runnerRole : s.chaserRole}</h3><div class="pieces">${usual.join('')}${prizes.join('')}</div>`
+    })
+    const at = root.scrollTop
+    root.innerHTML = `<h2>${w.title}</h2><p>${w.count.replace('{n}', String(goals.filter((g) => open.has(g.id)).length)).replace('{m}', String(goals.length))}</p>${rows.join('')}<div class="buttons main"><button id="close" type="button">${w.back}</button></div>`
+    root.scrollTop = at
+    root.querySelector<HTMLButtonElement>('#close')!.onclick = () => {
+      root.remove()
+      done(JSON.stringify([worn(localStorage, 'runner'), worn(localStorage, 'chaser')]) !== before)
+    }
+    for (const b of root.querySelectorAll<HTMLButtonElement>('.pieces button'))
+      b.onclick = () => {
+        wear(localStorage, b.dataset.role as Role, b.dataset.slot as Slot, b.dataset.id)
+        draw()
+        root.querySelector<HTMLButtonElement>(`[data-role=${b.dataset.role}][data-id=${b.dataset.id}]`)?.focus({ preventScroll: true })
+      }
+  }
+  draw()
+  main.append(root)
+  root.querySelector<HTMLButtonElement>('#close')!.focus({ preventScroll: true })
+}

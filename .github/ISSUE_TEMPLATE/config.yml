@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/trionis-dev/Tag-chain/discussions
+    about: Ask a question or discuss a gameplay idea before opening an issue.
+  - name: Security
+    url: https://github.com/trionis-dev/Tag-chain/blob/main/SECURITY.md
+    about: Read how to report a vulnerability. Do not post details in an issue.
